@@ -19,7 +19,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
@@ -42,8 +42,8 @@
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
             margin-bottom: 30px;
         }
 
@@ -63,15 +63,15 @@
         .card h2 {
             color: #667eea;
             margin-bottom: 20px;
-            font-size: 1.8em;
+            font-size: 1.6em;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
         .icon {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
         }
 
         .form-group {
@@ -86,7 +86,8 @@
         }
 
         input[type="text"],
-        textarea {
+        textarea,
+        select {
             width: 100%;
             padding: 12px;
             border: 2px solid #e0e0e0;
@@ -97,14 +98,15 @@
         }
 
         input[type="text"]:focus,
-        textarea:focus {
+        textarea:focus,
+        select:focus {
             outline: none;
             border-color: #667eea;
         }
 
         textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 100px;
             font-family: 'Courier New', monospace;
         }
 
@@ -168,10 +170,12 @@
 
         .file-list {
             list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
         }
 
         .file-item {
-            padding: 12px;
+            padding: 15px;
             background: #f8f9fa;
             border-radius: 8px;
             margin-bottom: 10px;
@@ -185,29 +189,57 @@
             background: #e9ecef;
         }
 
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .file-icon {
+            font-size: 24px;
+        }
+
         .file-name {
             font-weight: 500;
             color: #333;
         }
 
+        .file-type {
+            font-size: 11px;
+            color: #666;
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
         .file-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn-small {
-            padding: 6px 12px;
-            font-size: 12px;
+            padding: 8px 16px;
+            font-size: 13px;
             background: #667eea;
             color: white;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             transition: background 0.2s;
+            white-space: nowrap;
         }
 
         .btn-small:hover {
             background: #5568d3;
+        }
+
+        .btn-download {
+            background: #28a745;
+        }
+
+        .btn-download:hover {
+            background: #218838;
         }
 
         .response-display {
@@ -217,7 +249,7 @@
             border-left: 4px solid #667eea;
             margin-top: 15px;
             display: none;
-            max-height: 300px;
+            max-height: 250px;
             overflow-y: auto;
         }
 
@@ -243,47 +275,139 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        .download-section {
+            margin-top: 20px;
+        }
+
+        .available-files {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .file-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-card:hover {
+            border-color: #667eea;
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .file-card-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .file-card-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .file-card-type {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .hint {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #856404;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🚀 HTTP Server Dashboard</h1>
-            <p>Multi-threaded Python HTTP Server Interface</p>
+            <h1>🚀 Multi-threaded HTTP Server</h1>
+            <p>Complete Testing Dashboard for Socket Programming Assignment</p>
         </div>
 
         <div class="cards">
-            <!-- GET Request Card -->
+            <!-- HTML File Viewer Card -->
             <div class="card">
                 <h2>
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    GET Request
+                    HTML File Viewer
                 </h2>
-                <form id="getForm">
+                <form id="htmlForm">
                     <div class="form-group">
-                        <label for="getPath">File Path:</label>
-                        <input type="text" id="getPath" placeholder="e.g., index.html or uploads/file.json" required>
+                        <label for="htmlPath">HTML File Path:</label>
+                        <select id="htmlPath">
+                            <option value="index.html">index.html</option>
+                            <option value="about.html">about.html</option>
+                            <option value="contact.html">contact.html</option>
+                        </select>
                     </div>
-                    <button type="submit">Fetch File</button>
+                    <button type="submit">View HTML</button>
                 </form>
-                <div id="getMessage" class="message"></div>
-                <div id="getResponse" class="response-display"></div>
+                <div id="htmlMessage" class="message"></div>
+                <div id="htmlResponse" class="response-display"></div>
             </div>
 
-            <!-- POST Request Card -->
+            <!-- Binary File Download Card -->
             <div class="card">
                 <h2>
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M12 4v16m8-8H4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    POST Request
+                    Binary File Downloads
+                </h2>
+                <div class="form-group">
+                    <label>Available Files (Click to Download):</label>
+                    <div class="available-files">
+                        <div class="file-card" onclick="downloadFile('logo.png')">
+                            <div class="file-card-icon">🖼️</div>
+                            <div class="file-card-name">logo.png</div>
+                            <div class="file-card-type">PNG Image</div>
+                        </div>
+                        <div class="file-card" onclick="downloadFile('photo.jpg')">
+                            <div class="file-card-icon">📸</div>
+                            <div class="file-card-name">photo.jpg</div>
+                            <div class="file-card-type">JPEG Image</div>
+                        </div>
+                        <div class="file-card" onclick="downloadFile('sample.txt')">
+                            <div class="file-card-icon">📄</div>
+                            <div class="file-card-name">sample.txt</div>
+                            <div class="file-card-type">Text File</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hint">
+                    💡 Files will be downloaded as <code>application/octet-stream</code> with Content-Disposition header
+                </div>
+                <div id="downloadMessage" class="message"></div>
+            </div>
+
+            <!-- POST JSON Upload Card -->
+            <div class="card">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    POST JSON Upload
                 </h2>
                 <form id="postForm">
                     <div class="form-group">
                         <label for="jsonData">JSON Data:</label>
-                        <textarea id="jsonData" placeholder='{"name": "John", "age": 30, "email": "john@example.com"}' required></textarea>
+                        <textarea id="jsonData" placeholder='{"name": "John Doe", "email": "john@example.com", "age": 30}' required></textarea>
                     </div>
                     <button type="submit">Upload JSON</button>
                 </form>
@@ -298,10 +422,10 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                Recent Uploads
+                Recent JSON Uploads
             </h2>
             <ul id="uploadsList" class="file-list">
-                <li style="color: #999; text-align: center; padding: 20px;">No uploads yet. Upload some JSON data to get started!</li>
+                <li style="color: #999; text-align: center; padding: 20px;">No uploads yet. Upload JSON data to see it here!</li>
             </ul>
         </div>
     </div>
@@ -310,38 +434,30 @@
         const API_BASE = 'http://127.0.0.1:8080';
         const uploads = [];
 
-        // GET Request Handler
-        document.getElementById('getForm').addEventListener('submit', async (e) => {
+        // HTML File Viewer
+        document.getElementById('htmlForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const path = document.getElementById('getPath').value;
-            const messageDiv = document.getElementById('getMessage');
-            const responseDiv = document.getElementById('getResponse');
+            const path = document.getElementById('htmlPath').value;
+            const messageDiv = document.getElementById('htmlMessage');
+            const responseDiv = document.getElementById('htmlResponse');
             const button = e.target.querySelector('button');
 
             button.disabled = true;
-            button.innerHTML = 'Fetching<span class="loading"></span>';
+            button.innerHTML = 'Loading<span class="loading"></span>';
             messageDiv.style.display = 'none';
             responseDiv.style.display = 'none';
 
             try {
                 const response = await fetch(`${API_BASE}/${path}`);
-                const contentType = response.headers.get('content-type');
                 
                 if (response.ok) {
-                    let content;
-                    if (contentType && contentType.includes('application/json')) {
-                        content = JSON.stringify(await response.json(), null, 2);
-                    } else if (contentType && contentType.includes('text')) {
-                        content = await response.text();
-                    } else {
-                        content = 'Binary file received (image/other)';
-                    }
-
+                    const content = await response.text();
+                    
                     messageDiv.className = 'message success';
-                    messageDiv.textContent = '✓ File fetched successfully!';
+                    messageDiv.textContent = `✓ HTML file loaded successfully! (${response.headers.get('content-length')} bytes)`;
                     messageDiv.style.display = 'block';
 
-                    responseDiv.innerHTML = `<pre>${content}</pre>`;
+                    responseDiv.innerHTML = `<pre>${escapeHtml(content.substring(0, 1000))}${content.length > 1000 ? '\n\n... (truncated)' : ''}</pre>`;
                     responseDiv.style.display = 'block';
                 } else {
                     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
@@ -352,11 +468,49 @@
                 messageDiv.style.display = 'block';
             } finally {
                 button.disabled = false;
-                button.textContent = 'Fetch File';
+                button.textContent = 'View HTML';
             }
         });
 
-        // POST Request Handler
+        // Binary File Download
+        async function downloadFile(filename) {
+            const messageDiv = document.getElementById('downloadMessage');
+            messageDiv.style.display = 'none';
+
+            try {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = `⏳ Downloading ${filename}...`;
+                messageDiv.style.display = 'block';
+
+                const response = await fetch(`${API_BASE}/${filename}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                messageDiv.className = 'message success';
+                messageDiv.textContent = `✓ ${filename} downloaded successfully! (${blob.size} bytes)`;
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `✗ Download failed: ${error.message}`;
+            }
+        }
+
+        // POST JSON Upload
         document.getElementById('postForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const jsonData = document.getElementById('jsonData').value;
@@ -372,7 +526,7 @@
             try {
                 const parsedData = JSON.parse(jsonData);
                 
-                const response = await fetch(`${API_BASE}/`, {
+                const response = await fetch(`${API_BASE}/upload`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -390,17 +544,17 @@
                     responseDiv.innerHTML = `<pre>${JSON.stringify(result, null, 2)}</pre>`;
                     responseDiv.style.display = 'block';
 
-                    // Add to uploads list
                     uploads.unshift({
                         filepath: result.filepath,
-                        timestamp: new Date().toLocaleString()
+                        timestamp: new Date().toLocaleString(),
+                        data: parsedData
                     });
                     updateUploadsList();
 
-                    // Clear form
                     document.getElementById('jsonData').value = '';
                 } else {
-                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
                 }
             } catch (error) {
                 messageDiv.className = 'message error';
@@ -417,30 +571,45 @@
             const list = document.getElementById('uploadsList');
             
             if (uploads.length === 0) {
-                list.innerHTML = '<li style="color: #999; text-align: center; padding: 20px;">No uploads yet. Upload some JSON data to get started!</li>';
+                list.innerHTML = '<li style="color: #999; text-align: center; padding: 20px;">No uploads yet. Upload JSON data to see it here!</li>';
                 return;
             }
 
             list.innerHTML = uploads.map(upload => `
                 <li class="file-item">
-                    <div>
-                        <div class="file-name">${upload.filepath}</div>
-                        <small style="color: #666;">${upload.timestamp}</small>
+                    <div class="file-info">
+                        <span class="file-icon">📦</span>
+                        <div>
+                            <div class="file-name">${upload.filepath}</div>
+                            <small style="color: #666;">${upload.timestamp}</small>
+                        </div>
                     </div>
                     <div class="file-actions">
-                        <button class="btn-small" onclick="fetchFile('${upload.filepath}')">View</button>
+                        <button class="btn-small" onclick="viewUpload('${upload.filepath}')">View</button>
+                        <button class="btn-small btn-download" onclick="downloadFile('${upload.filepath}')">Download</button>
                     </div>
                 </li>
             `).join('');
         }
 
-        // Fetch file from uploads
-        function fetchFile(filepath) {
-            document.getElementById('getPath').value = filepath;
-            document.getElementById('getForm').scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                document.getElementById('getForm').dispatchEvent(new Event('submit'));
-            }, 300);
+        // View uploaded file
+        async function viewUpload(filepath) {
+            try {
+                const response = await fetch(`${API_BASE}/${filepath}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    alert(JSON.stringify(data, null, 2));
+                }
+            } catch (error) {
+                alert('Error loading file: ' + error.message);
+            }
+        }
+
+        // Helper function
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
     </script>
 </body>
